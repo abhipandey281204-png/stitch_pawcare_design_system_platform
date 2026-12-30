@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Health Record — PawCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F3B66A',
+        'accent-soft': '#FDF4E6',
+        'sage-surface': '#EEF5F0',
+        'info': '#32739F',
+        'info-soft': '#EAF3FA',
+        'success': '#287A55',
+        'success-soft': '#E4F3EA',
+        'warning': '#A16017',
+        'danger': '#B83C3C',
+        'danger-soft': '#FDF0F0',
+        'light-primary': '#133B2A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF5F0',
+        'light-on-primary-container': '#133B2A',
+        'light-secondary': '#267A5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1ECD3',
+        'light-on-secondary-container': '#0E3726',
+        'light-tertiary': '#835510',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#472A00',
+        'light-error': '#B83C3C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDF0F0',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#20312B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E9E3',
+        'light-surface-bright': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF7',
+        'light-surface-container': '#EEF5F0',
+        'light-surface-container-high': '#E7EFE9',
+        'light-surface-container-highest': '#E2E9E3',
+        'light-on-surface': '#20312B',
+        'light-surface-variant': '#EEF5F0',
+        'light-on-surface-variant': '#64736B',
+        'light-outline': '#64736B',
+        'light-outline-variant': '#E2E9E3',
+        'light-inverse-surface': '#20312B',
+        'light-inverse-on-surface': '#F8FAF7',
+        'light-inverse-primary': '#A6D0B8',
+        'dark-primary': '#A6D0B8',
+        'dark-on-primary': '#0E3726',
+        'dark-primary-container': '#133B2A',
+        'dark-on-primary-container': '#7DA68F',
+        'dark-secondary': '#86D7B2',
+        'dark-on-secondary': '#003826',
+        'dark-secondary-container': '#006447',
+        'dark-on-secondary-container': '#8DDEB9',
+        'dark-tertiary': '#F9BB6E',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#4B2D00',
+        'dark-on-tertiary-container': '#C99149',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section-sm': '24px',
+        'section-md': '32px',
+        'section-lg': '48px',
+        'page-mobile': '20px',
+        'page-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '100ms',
+        'fast': '160ms',
+        'normal': '220ms',
+        'slow': '320ms',
+        'deliberate': '420ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'fast': '0ms',
+        'normal': '0ms',
+        'slow': '0ms',
+        'deliberate': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'ease-out',
+        'fast': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'normal': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'slow': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'deliberate': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-background/95 backdrop-blur-sm border-b border-light-outline-variant px-page-mobile py-gutter-md flex items-center justify-between gap-gutter-md">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-sage-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Add Health Record</h1>
+      <span class="w-[44px]" aria-hidden="true"></span>
+    </header>
+
+    <main class="px-page-mobile pt-gutter-xl pb-section-md flex flex-col gap-gutter-xl flex-1">
+      <!-- Record Type -->
+      <section aria-label="Record type" class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Record type</span>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" aria-pressed="true" class="rec-type-btn py-gutter-sm px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Medication</button>
+          <button type="button" aria-pressed="false" class="rec-type-btn py-gutter-sm px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Vaccination</button>
+          <button type="button" aria-pressed="false" class="rec-type-btn py-gutter-sm px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Vet Visit</button>
+        </div>
+      </section>
+
+      <!-- User-Entered Notice -->
+      <div class="bg-info-soft rounded-md p-gutter-md flex items-center gap-gutter-sm text-info">
+        <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">info</span>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm">Logged as a pet-parent entry on Bruno&#39;s timeline.</p>
+      </div>
+
+      <!-- Form Fields -->
+      <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="rec-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Title</label>
+          <input id="rec-title" type="text" value="Monthly Tick &amp; Flea Chew" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="rec-date" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Date given</label>
+          <input id="rec-date" type="text" value="Dec 30, 2026" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="rec-note" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Notes (optional)</label>
+          <textarea id="rec-note" rows="3" placeholder="e.g., Given with morning meal, next dose in 30 days" class="w-full p-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20"></textarea>
+        </div>
+      </form>
+    </main>
+
+    <!-- Sticky Footer CTA -->
+    <footer class="sticky bottom-0 z-30 bg-light-surface border-t border-light-outline-variant px-page-mobile py-gutter-md">
+      <button id="save-record-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary transition-transform duration-instant ease-instant hover:opacity-95 active:scale-[0.98]">
+        <span id="save-record-label" data-design-text-token="label-lg" class="font-label text-label-lg">Save to timeline</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('.rec-type-btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+        });
+      });
+
+      const saveBtn = document.getElementById('save-record-btn');
+      const saveLabel = document.getElementById('save-record-label');
+      if (saveBtn && saveLabel) {
+        saveBtn.addEventListener('click', function () {
+          saveLabel.textContent = 'Saved to timeline';
+          saveBtn.classList.remove('bg-light-primary');
+          saveBtn.classList.add('bg-success');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

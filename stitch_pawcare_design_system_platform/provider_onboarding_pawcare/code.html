@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provider Onboarding — PawCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F3B66A',
+        'accent-soft': '#FDF4E6',
+        'sage-surface': '#EEF5F0',
+        'info': '#32739F',
+        'info-soft': '#EAF3FA',
+        'success': '#287A55',
+        'success-soft': '#E4F3EA',
+        'warning': '#A16017',
+        'danger': '#B83C3C',
+        'danger-soft': '#FDF0F0',
+        'light-primary': '#133B2A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF5F0',
+        'light-on-primary-container': '#133B2A',
+        'light-secondary': '#267A5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1ECD3',
+        'light-on-secondary-container': '#0E3726',
+        'light-tertiary': '#835510',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#472A00',
+        'light-error': '#B83C3C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDF0F0',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#20312B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E9E3',
+        'light-surface-bright': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF7',
+        'light-surface-container': '#EEF5F0',
+        'light-surface-container-high': '#E7EFE9',
+        'light-surface-container-highest': '#E2E9E3',
+        'light-on-surface': '#20312B',
+        'light-surface-variant': '#EEF5F0',
+        'light-on-surface-variant': '#64736B',
+        'light-outline': '#64736B',
+        'light-outline-variant': '#E2E9E3',
+        'light-inverse-surface': '#20312B',
+        'light-inverse-on-surface': '#F8FAF7',
+        'light-inverse-primary': '#A6D0B8',
+        'dark-primary': '#A6D0B8',
+        'dark-on-primary': '#0E3726',
+        'dark-primary-container': '#133B2A',
+        'dark-on-primary-container': '#7DA68F',
+        'dark-secondary': '#86D7B2',
+        'dark-on-secondary': '#003826',
+        'dark-secondary-container': '#006447',
+        'dark-on-secondary-container': '#8DDEB9',
+        'dark-tertiary': '#F9BB6E',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#4B2D00',
+        'dark-on-tertiary-container': '#C99149',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section-sm': '24px',
+        'section-md': '32px',
+        'section-lg': '48px',
+        'page-mobile': '20px',
+        'page-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '100ms',
+        'fast': '160ms',
+        'normal': '220ms',
+        'slow': '320ms',
+        'deliberate': '420ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'fast': '0ms',
+        'normal': '0ms',
+        'slow': '0ms',
+        'deliberate': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'ease-out',
+        'fast': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'normal': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'slow': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'deliberate': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Onboarding Bar -->
+    <header class="bg-light-surface border-b border-light-outline-variant px-page-desktop py-gutter-lg flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+        </div>
+        <div>
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">PawCare Partner Onboarding</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Verification required before public listing</p>
+        </div>
+      </div>
+      <span data-component-id="badge-info" data-component-type="badge" data-component-variant="info" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-info-soft text-info">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Step 2 of 2 • Credentials</span>
+      </span>
+    </header>
+
+    <main class="flex-1 max-w-[1040px] w-full mx-auto px-page-desktop py-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left 7 Cols: Provider Details & Document Submission -->
+      <section class="lg:col-span-7 bg-light-surface rounded-lg border border-light-outline-variant p-gutter-xl shadow-[0_4px_16px_rgba(25,45,35,0.06)] flex flex-col gap-gutter-xl">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Submit Practice Details &amp; Documents</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Our Trust &amp; Safety team reviews every clinic, veterinarian, and grooming studio before going live.</p>
+        </div>
+
+        <!-- Provider Type Selector -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Provider category</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" aria-pressed="true" class="role-btn p-gutter-md rounded-md bg-sage-surface border-2 border-light-primary text-light-primary text-left">
+              <p data-design-text-token="label-md" class="font-label text-label-md">Vet Clinic</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Multi-doctor practice</p>
+            </button>
+            <button type="button" aria-pressed="false" class="role-btn p-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface text-left hover:bg-sage-surface/50">
+              <p data-design-text-token="label-md" class="font-label text-label-md">Independent Vet</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Solo or home visits</p>
+            </button>
+            <button type="button" aria-pressed="false" class="role-btn p-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface text-left hover:bg-sage-surface/50">
+              <p data-design-text-token="label-md" class="font-label text-label-md">Grooming Studio</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Bath &amp; coat spa</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Practice Info -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="org-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Practice / Business name</label>
+            <input id="org-name" type="text" value="Koramangala Pet Care Clinic" class="w-full min-h-[44px] px-gutter-md rounded-md bg-light-background border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-num" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Veterinary registration number</label>
+            <input id="reg-num" type="text" value="KVC-88412" class="w-full min-h-[44px] px-gutter-md rounded-md bg-light-background border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+          </div>
+        </div>
+
+        <!-- Document Upload Checklist -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Required verification documents</span>
+
+          <div class="p-gutter-md rounded-md bg-sage-surface border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Veterinary Council Certificate</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">kvc_registration_2026.pdf • 1.4 MB</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Uploaded</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md bg-sage-surface border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Clinic / Practice Address Proof</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">clinic_lease_agreement.pdf • 2.1 MB</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Uploaded</span>
+          </div>
+
+          <button type="button" class="p-gutter-md rounded-md border border-dashed border-light-outline bg-light-background flex items-center justify-center gap-gutter-sm text-light-secondary hover:bg-sage-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Upload Government Photo ID (PDF or JPG)</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+          <button id="submit-onboarding-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[48px] px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-transform duration-instant ease-instant hover:opacity-95 active:scale-[0.98]">
+            <span id="submit-onboarding-label" data-design-text-token="label-lg" class="font-label text-label-lg">Submit for verification</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right 5 Cols: Verification Status & Standards -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface rounded-lg border border-light-outline-variant p-gutter-xl shadow-[0_4px_16px_rgba(25,45,35,0.06)] flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">What happens next?</h2>
+          <ol class="flex flex-col gap-gutter-md text-body-md text-light-on-surface-variant">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-sage-surface text-light-primary font-label text-label-sm inline-flex items-center justify-center shrink-0">1</span>
+              <span>Our compliance team checks your registration and address documents.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-sage-surface text-light-primary font-label text-label-sm inline-flex items-center justify-center shrink-0">2</span>
+              <span>Once verified, your profile, doctors, and listed fees appear in PawCare Explore.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-sage-surface text-light-primary font-label text-label-sm inline-flex items-center justify-center shrink-0">3</span>
+              <span>You start receiving consent-shared appointment requests in your portal.</span>
+            </li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const roleBtns = document.querySelectorAll('.role-btn');
+      roleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          roleBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-sage-surface', active);
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('text-light-primary', active);
+            b.classList.toggle('bg-light-surface', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+        });
+      });
+
+      const submitBtn = document.getElementById('submit-onboarding-btn');
+      const submitLabel = document.getElementById('submit-onboarding-label');
+      if (submitBtn && submitLabel) {
+        submitBtn.addEventListener('click', function () {
+          submitLabel.textContent = 'Submitted for review';
+          submitBtn.classList.remove('bg-light-primary');
+          submitBtn.classList.add('bg-success');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

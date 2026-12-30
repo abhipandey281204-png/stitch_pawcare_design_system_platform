@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Care Guide AI — PawCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F3B66A',
+        'accent-soft': '#FDF4E6',
+        'sage-surface': '#EEF5F0',
+        'info': '#32739F',
+        'info-soft': '#EAF3FA',
+        'success': '#287A55',
+        'success-soft': '#E4F3EA',
+        'warning': '#A16017',
+        'danger': '#B83C3C',
+        'danger-soft': '#FDF0F0',
+        'light-primary': '#133B2A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF5F0',
+        'light-on-primary-container': '#133B2A',
+        'light-secondary': '#267A5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1ECD3',
+        'light-on-secondary-container': '#0E3726',
+        'light-tertiary': '#835510',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#472A00',
+        'light-error': '#B83C3C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDF0F0',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#20312B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E9E3',
+        'light-surface-bright': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF7',
+        'light-surface-container': '#EEF5F0',
+        'light-surface-container-high': '#E7EFE9',
+        'light-surface-container-highest': '#E2E9E3',
+        'light-on-surface': '#20312B',
+        'light-surface-variant': '#EEF5F0',
+        'light-on-surface-variant': '#64736B',
+        'light-outline': '#64736B',
+        'light-outline-variant': '#E2E9E3',
+        'light-inverse-surface': '#20312B',
+        'light-inverse-on-surface': '#F8FAF7',
+        'light-inverse-primary': '#A6D0B8',
+        'dark-primary': '#A6D0B8',
+        'dark-on-primary': '#0E3726',
+        'dark-primary-container': '#133B2A',
+        'dark-on-primary-container': '#7DA68F',
+        'dark-secondary': '#86D7B2',
+        'dark-on-secondary': '#003826',
+        'dark-secondary-container': '#006447',
+        'dark-on-secondary-container': '#8DDEB9',
+        'dark-tertiary': '#F9BB6E',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#4B2D00',
+        'dark-on-tertiary-container': '#C99149',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section-sm': '24px',
+        'section-md': '32px',
+        'section-lg': '48px',
+        'page-mobile': '20px',
+        'page-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '100ms',
+        'fast': '160ms',
+        'normal': '220ms',
+        'slow': '320ms',
+        'deliberate': '420ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'fast': '0ms',
+        'normal': '0ms',
+        'slow': '0ms',
+        'deliberate': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'ease-out',
+        'fast': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'normal': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'slow': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'deliberate': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Care Guide Header -->
+    <header class="px-page-mobile pt-section-sm pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant bg-light-background">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface shrink-0">Care Guide</h1>
+        <button type="button" class="inline-flex items-center gap-gutter-xs pl-gutter-xs pr-gutter-sm py-gutter-xs rounded-full bg-sage-surface border border-light-outline-variant text-light-on-surface shrink-0">
+          <img src="images/image_1.png" alt="Bruno" class="w-5 h-5 rounded-full object-cover shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">For Bruno</span>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+
+      <!-- COMPONENT: button-destructive -->
+      <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-danger-soft text-danger border border-danger transition-colors duration-fast ease-fast hover:bg-light-error hover:text-light-on-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger shrink-0">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">emergency</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Emergency</span>
+      </button>
+    </header>
+
+    <!-- Conversation Feed -->
+    <main class="flex-1 px-page-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Safety Disclaimer Pill -->
+      <div class="flex justify-start">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sage-surface border border-light-outline-variant text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI-assisted information • Not a diagnosis</span>
+        </span>
+      </div>
+
+      <!-- User Message Bubble -->
+      <div class="flex flex-col items-end gap-gutter-xs">
+        <div class="max-w-[85%] rounded-xl rounded-tr-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md shadow-[0_4px_16px_rgba(25,45,35,0.06)]">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+            Bruno skipped breakfast today and seems a bit quieter than usual.
+          </p>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Today, 10:35 AM</span>
+      </div>
+
+      <!-- Structured AI Response Card -->
+      <article class="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-xl shadow-[0_4px_16px_rgba(25,45,35,0.06)] flex flex-col gap-gutter-lg">
+        <header class="flex flex-col items-start gap-gutter-xs">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-soft text-success">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">PawCare AI</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">AI Response • Just now</span>
+        </header>
+
+        <section class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded-sm bg-sage-surface text-light-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">summarize</span>
+            </span>
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">What I understood</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Bruno skipped his morning meal and is showing lower-than-normal energy levels.
+          </p>
+        </section>
+
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded-sm bg-sage-surface text-light-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">checklist</span>
+            </span>
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">What you can do now</h2>
+          </div>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-success mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Offer fresh, cool water in a clean bowl and observe if he drinks</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-success mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Keep him resting in a quiet, comfortable space and monitor behavior</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Escalation Callout -->
+        <aside class="rounded-lg bg-accent-soft border border-accent p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs text-warning">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg">When to contact a vet</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            Contact a veterinarian if you notice persistent lethargy, vomiting, refusal to drink, or if symptoms last more than 12–24 hours.
+          </p>
+        </aside>
+
+        <!-- Primary Vet Discovery CTA -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary transition-transform duration-instant ease-instant hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Find a verified vet nearby</span>
+        </button>
+      </article>
+    </main>
+
+    <!-- Bottom Sticky Composer & 5-Tab Navigation -->
+    <div class="sticky bottom-0 z-30 bg-light-background flex flex-col">
+      <div class="px-page-mobile py-gutter-sm">
+        <form class="flex items-center gap-gutter-sm bg-light-surface rounded-full border border-light-outline-variant pl-gutter-md pr-gutter-xs py-gutter-xs shadow-[0_4px_16px_rgba(25,45,35,0.06)]">
+          <button type="button" aria-label="Attach pet photo or report" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-sage-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">attach_file</span>
+          </button>
+          <input type="text" placeholder="Describe a symptom or ask a question..." aria-label="Describe a symptom or ask a question" class="flex-1 bg-transparent border-0 p-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button data-component-id="button-icon-primary" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send message" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0 transition-transform duration-instant ease-instant hover:opacity-95 active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </div>
+
+      <nav aria-label="Primary navigation" class="bg-light-surface border-t border-light-outline-variant px-gutter-sm py-gutter-xs">
+        <div class="grid grid-cols-5 gap-gutter-xs">
+          <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a href="#explore" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+          </a>
+          <a href="#care-guide" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Care Guide</span>
+          </a>
+          <a href="#bookings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Bookings</span>
+          </a>
+          <a href="#profile" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Appointments — PawCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F3B66A',
+        'accent-soft': '#FDF4E6',
+        'sage-surface': '#EEF5F0',
+        'info': '#32739F',
+        'info-soft': '#EAF3FA',
+        'success': '#287A55',
+        'success-soft': '#E4F3EA',
+        'warning': '#A16017',
+        'danger': '#B83C3C',
+        'danger-soft': '#FDF0F0',
+        'light-primary': '#133B2A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF5F0',
+        'light-on-primary-container': '#133B2A',
+        'light-secondary': '#267A5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1ECD3',
+        'light-on-secondary-container': '#0E3726',
+        'light-tertiary': '#835510',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#472A00',
+        'light-error': '#B83C3C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDF0F0',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#20312B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E9E3',
+        'light-surface-bright': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF7',
+        'light-surface-container': '#EEF5F0',
+        'light-surface-container-high': '#E7EFE9',
+        'light-surface-container-highest': '#E2E9E3',
+        'light-on-surface': '#20312B',
+        'light-surface-variant': '#EEF5F0',
+        'light-on-surface-variant': '#64736B',
+        'light-outline': '#64736B',
+        'light-outline-variant': '#E2E9E3',
+        'light-inverse-surface': '#20312B',
+        'light-inverse-on-surface': '#F8FAF7',
+        'light-inverse-primary': '#A6D0B8',
+        'dark-primary': '#A6D0B8',
+        'dark-on-primary': '#0E3726',
+        'dark-primary-container': '#133B2A',
+        'dark-on-primary-container': '#7DA68F',
+        'dark-secondary': '#86D7B2',
+        'dark-on-secondary': '#003826',
+        'dark-secondary-container': '#006447',
+        'dark-on-secondary-container': '#8DDEB9',
+        'dark-tertiary': '#F9BB6E',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#4B2D00',
+        'dark-on-tertiary-container': '#C99149',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section-sm': '24px',
+        'section-md': '32px',
+        'section-lg': '48px',
+        'page-mobile': '20px',
+        'page-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '100ms',
+        'fast': '160ms',
+        'normal': '220ms',
+        'slow': '320ms',
+        'deliberate': '420ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'fast': '0ms',
+        'normal': '0ms',
+        'slow': '0ms',
+        'deliberate': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'ease-out',
+        'fast': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'normal': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'slow': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'deliberate': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Sage-Tinted Sidebar -->
+    <aside class="w-60 min-h-[1024px] bg-sage-surface border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+          </div>
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">PawCare</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Clinic Portal</p>
+          </div>
+        </div>
+
+        <!-- Clinic Identity Card -->
+        <div class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-sm bg-sage-surface text-light-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">eco</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Greenleaf Vet Clinic</p>
+            <span class="inline-flex items-center gap-gutter-xs text-success">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Portal Navigation -->
+        <nav aria-label="Clinic portal navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface/70 hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+          </a>
+          <a href="#appointments" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-light-surface text-light-primary border border-light-outline-variant">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Appointments</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-accent-soft text-warning px-gutter-sm py-0.5 rounded-full tabular-nums">14</span>
+          </a>
+          <a href="#calendar" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface/70 hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Calendar</span>
+          </a>
+          <a href="#doctors" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface/70 hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Doctors</span>
+          </a>
+          <a href="#services" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface/70 hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Services</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface/70 hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface/70 hover:text-light-on-surface transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <img src="images/image_1.png" alt="Dr. Sarah Lin" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dr. Sarah Lin</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Admin</p>
+          </div>
+        </div>
+        <button type="button" aria-label="Sign out" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface transition-colors duration-fast ease-fast">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-page-desktop max-w-[1200px] flex flex-col gap-section-sm">
+      <!-- Top Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Appointments</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Review incoming booking requests and manage today&#39;s schedule</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative flex items-center w-64">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search pet or owner..." aria-label="Search appointments" class="w-full min-h-[44px] pl-[40px] pr-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm rounded-md bg-light-primary text-light-on-primary transition-transform duration-instant ease-instant hover:opacity-95 active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Walk-in Slot</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Master-Detail Appointments Workspace -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 items-start gap-gutter-xl">
+        <!-- Left 8 Cols: Appointment List -->
+        <div class="lg:col-span-8 bg-light-surface rounded-lg border border-light-outline-variant shadow-[0_4px_16px_rgba(25,45,35,0.06)] flex flex-col">
+          <!-- Filter Tabs -->
+          <div role="tablist" aria-label="Appointment status filters" class="px-gutter-xl pt-gutter-lg flex items-center gap-gutter-xl border-b border-light-outline-variant">
+            <button role="tab" aria-selected="true" data-filter="all" class="appt-tab pb-gutter-md border-b-2 border-light-primary text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">All (14)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-filter="requested" class="appt-tab pb-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Pending Requests (3)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-filter="confirmed" class="appt-tab pb-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Confirmed (8)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-filter="completed" class="appt-tab pb-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Completed (3)</span>
+            </button>
+          </div>
+
+          <!-- Table Rows -->
+          <div class="divide-y divide-light-outline-variant">
+            <!-- Row 1: Pending Request (Selected) -->
+            <div data-status="requested" class="appt-row p-gutter-lg bg-sage-surface/60 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="images/image_2.png" alt="Bruno" class="w-10 h-10 rounded-full object-cover shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Bruno • Annual Wellness Checkup</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Parent: Aarav Sharma • Dr. Meera</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md shrink-0">
+                <div class="text-right">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">10:30 AM</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tomorrow</p>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-accent-soft text-warning">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Requested</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Row 2: Pending Request -->
+            <div data-status="requested" class="appt-row p-gutter-lg hover:bg-sage-surface/40 flex items-center justify-between gap-gutter-md transition-colors duration-fast ease-fast">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="images/image_3.png" alt="Milo" class="w-10 h-10 rounded-full object-cover shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Milo • Vaccination &amp; Booster</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Parent: Priya Nair • Dr. Kabir</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md shrink-0">
+                <div class="text-right">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">11:30 AM</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tomorrow</p>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-accent-soft text-warning">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Requested</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Row 3: Confirmed -->
+            <div data-status="confirmed" class="appt-row p-gutter-lg hover:bg-sage-surface/40 flex items-center justify-between gap-gutter-md transition-colors duration-fast ease-fast">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="images/image_4.png" alt="Luna" class="w-10 h-10 rounded-full object-cover shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Luna • General Consultation</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Parent: Aarav Sharma • Dr. Meera</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md shrink-0">
+                <div class="text-right">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">02:00 PM</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Today</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-success-soft text-success">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Row 4: Completed -->
+            <div data-status="completed" class="appt-row p-gutter-lg hover:bg-sage-surface/40 flex items-center justify-between gap-gutter-md transition-colors duration-fast ease-fast">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="images/image_5.png" alt="Bella" class="w-10 h-10 rounded-full object-cover shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Bella • Post-Op Follow-up</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Parent: Vikram Rao • Dr. Sarah Lin</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md shrink-0">
+                <div class="text-right">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">09:30 AM</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Today</p>
+                </div>
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-sage-surface text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Completed</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Selected Appointment Detail & Consent -->
+        <aside aria-label="Selected appointment details" class="lg:col-span-4 bg-light-surface rounded-lg border border-light-outline-variant p-gutter-xl shadow-[0_4px_16px_rgba(25,45,35,0.06)] flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="detail-status-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-accent-soft text-warning">
+              <span id="detail-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Pending review</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#REQ-4082</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <img src="images/image_2.png" alt="Bruno" class="w-12 h-12 rounded-full object-cover shrink-0">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Bruno</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Golden Retriever • 3 yrs • 28 kg</p>
+            </div>
+          </div>
+
+          <div class="bg-sage-surface rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Annual Wellness Checkup</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tomorrow • 10:30 AM • Dr. Meera</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary mt-gutter-xs">Pet parent: Aarav Sharma</p>
+          </div>
+
+          <!-- Consent-Gated Pet Health Summary -->
+          <div class="rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-success">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Health summary shared with consent</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-xs text-body-md text-light-on-surface-variant">
+              <li>• Last DHPPi booster: Oct 12, 2026</li>
+              <li>• Rabies booster due in 4 days</li>
+              <li>• Parent note: Routine checkup &amp; ear check</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <button id="confirm-appt-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-transform duration-instant ease-instant hover:opacity-95 active:scale-[0.98]">
+              <span id="confirm-appt-label" data-design-text-token="label-lg" class="font-label text-label-lg">Confirm appointment</span>
+            </button>
+            <button type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-sage-surface transition-colors duration-fast ease-fast">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Propose another time</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.appt-tab');
+      const rows = document.querySelectorAll('.appt-row');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('border-light-primary', active);
+            t.classList.toggle('text-light-primary', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          rows.forEach(function (row) {
+            const status = row.getAttribute('data-status');
+            if (filter === 'all' || status === filter) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const confirmBtn = document.getElementById('confirm-appt-btn');
+      const confirmLabel = document.getElementById('confirm-appt-label');
+      const badge = document.getElementById('detail-status-badge');
+      const badgeText = document.getElementById('detail-status-text');
+      if (confirmBtn && confirmLabel && badge && badgeText) {
+        confirmBtn.addEventListener('click', function () {
+          confirmLabel.textContent = 'Appointment confirmed';
+          confirmBtn.classList.remove('bg-light-primary');
+          confirmBtn.classList.add('bg-success');
+          badge.classList.remove('bg-accent-soft', 'text-warning');
+          badge.classList.add('bg-success-soft', 'text-success');
+          badgeText.textContent = 'Confirmed';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

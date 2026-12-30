@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking — PawCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F3B66A',
+        'accent-soft': '#FDF4E6',
+        'sage-surface': '#EEF5F0',
+        'info': '#32739F',
+        'info-soft': '#EAF3FA',
+        'success': '#287A55',
+        'success-soft': '#E4F3EA',
+        'warning': '#A16017',
+        'danger': '#B83C3C',
+        'danger-soft': '#FDF0F0',
+        'light-primary': '#133B2A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF5F0',
+        'light-on-primary-container': '#133B2A',
+        'light-secondary': '#267A5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1ECD3',
+        'light-on-secondary-container': '#0E3726',
+        'light-tertiary': '#835510',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#472A00',
+        'light-error': '#B83C3C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDF0F0',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#20312B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E9E3',
+        'light-surface-bright': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF7',
+        'light-surface-container': '#EEF5F0',
+        'light-surface-container-high': '#E7EFE9',
+        'light-surface-container-highest': '#E2E9E3',
+        'light-on-surface': '#20312B',
+        'light-surface-variant': '#EEF5F0',
+        'light-on-surface-variant': '#64736B',
+        'light-outline': '#64736B',
+        'light-outline-variant': '#E2E9E3',
+        'light-inverse-surface': '#20312B',
+        'light-inverse-on-surface': '#F8FAF7',
+        'light-inverse-primary': '#A6D0B8',
+        'dark-primary': '#A6D0B8',
+        'dark-on-primary': '#0E3726',
+        'dark-primary-container': '#133B2A',
+        'dark-on-primary-container': '#7DA68F',
+        'dark-secondary': '#86D7B2',
+        'dark-on-secondary': '#003826',
+        'dark-secondary-container': '#006447',
+        'dark-on-secondary-container': '#8DDEB9',
+        'dark-tertiary': '#F9BB6E',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#4B2D00',
+        'dark-on-tertiary-container': '#C99149',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section-sm': '24px',
+        'section-md': '32px',
+        'section-lg': '48px',
+        'page-mobile': '20px',
+        'page-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '100ms',
+        'fast': '160ms',
+        'normal': '220ms',
+        'slow': '320ms',
+        'deliberate': '420ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'fast': '0ms',
+        'normal': '0ms',
+        'slow': '0ms',
+        'deliberate': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'ease-out',
+        'fast': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'normal': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'slow': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'deliberate': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Header -->
+    <header class="px-page-mobile pt-section-sm pb-gutter-md flex items-center gap-gutter-md border-b border-light-outline-variant bg-light-background">
+      <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-light-surface border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface hover:bg-sage-surface transition-colors duration-fast ease-fast shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <div>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Request Appointment</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Date, Time &amp; Consent</p>
+      </div>
+    </header>
+
+    <main class="px-page-mobile py-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- Request Sent Confirmation Banner (hidden until submitted) -->
+      <div id="request-sent-banner" hidden class="rounded-xl bg-success-soft border border-success p-gutter-lg flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-[22px] text-success shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-success">Request sent</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            Your request has been sent. We&#39;re waiting for Greenleaf Vet Clinic to confirm.
+          </p>
+        </div>
+      </div>
+
+      <!-- Provider & Service Summary -->
+      <section class="bg-light-surface rounded-lg border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_rgba(25,45,35,0.06)] flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="inline-flex items-center gap-gutter-xs text-success">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Greenleaf Vet Clinic</span>
+          </span>
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Annual Wellness Checkup</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">30 min • ₹500</p>
+        </div>
+      </section>
+
+      <!-- Select Pet -->
+      <section aria-label="Select pet" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Which pet is this visit for?</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" data-pet="Bruno" class="pet-card p-gutter-md rounded-lg bg-sage-surface border-2 border-light-primary flex items-center gap-gutter-sm text-left">
+            <img src="images/image_1.png" alt="Bruno" class="w-9 h-9 rounded-full object-cover shrink-0">
+            <div class="min-w-0">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Bruno</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Golden Retriever</p>
+            </div>
+          </button>
+          <button type="button" data-pet="Luna" class="pet-card p-gutter-md rounded-lg bg-light-surface border border-light-outline-variant flex items-center gap-gutter-sm text-left hover:bg-sage-surface">
+            <img src="images/image_2.png" alt="Luna" class="w-9 h-9 rounded-full object-cover shrink-0">
+            <div class="min-w-0">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Luna</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Siamese Cat</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Choose Date -->
+      <section aria-label="Choose date" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Choose a date</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" class="day-pill p-gutter-md rounded-md bg-light-primary text-light-on-primary flex flex-col items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80">Today</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Dec 30</span>
+          </button>
+          <button type="button" class="day-pill p-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface flex flex-col items-center gap-gutter-xs hover:bg-sage-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Thu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Dec 31</span>
+          </button>
+          <button type="button" class="day-pill p-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface flex flex-col items-center gap-gutter-xs hover:bg-sage-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Fri</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Jan 1</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Choose Time Slot -->
+      <section aria-label="Choose time slot" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Available time slots</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="slot-pill min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md tabular-nums hover:bg-sage-surface">10:30 AM</button>
+          <button type="button" class="slot-pill min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md tabular-nums hover:bg-sage-surface">11:30 AM</button>
+          <button type="button" class="slot-pill min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-sage-surface border-2 border-light-primary text-light-primary font-label text-label-md tabular-nums">04:00 PM</button>
+          <button type="button" class="slot-pill min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md tabular-nums hover:bg-sage-surface">05:30 PM</button>
+        </div>
+      </section>
+
+      <!-- Health Record Sharing Consent -->
+      <section aria-label="Health information consent" class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <label class="flex items-start gap-gutter-md cursor-pointer">
+          <input type="checkbox" checked class="mt-1 w-4 h-4 rounded-sm border-light-outline text-light-primary focus:ring-light-secondary">
+          <span class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+              Share <span id="consent-pet-name">Bruno</span>&#39;s vaccination &amp; allergy summary with Greenleaf Vet Clinic
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant text-pretty">
+              Includes pet name, species, breed, age, and recorded allergies. You may proceed without sharing optional health records.
+            </span>
+          </span>
+        </label>
+      </section>
+
+      <!-- Honest Pending Status Note -->
+      <div class="flex items-start gap-gutter-sm text-light-on-surface-variant px-gutter-xs">
+        <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-pretty">
+          Your appointment is not confirmed until Greenleaf Vet Clinic reviews and accepts your request.
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom Submit Action -->
+    <footer class="sticky bottom-0 z-30 bg-light-surface border-t border-light-outline-variant px-page-mobile py-gutter-md">
+      <button id="submit-booking-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-section-sm py-gutter-md rounded-full bg-light-primary text-light-on-primary transition-transform duration-instant ease-instant hover:opacity-95 active:scale-[0.98]">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Send booking request</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const consentPet = document.getElementById('consent-pet-name');
+      document.querySelectorAll('.pet-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.pet-card').forEach(function (c) {
+            c.classList.remove('bg-sage-surface', 'border-2', 'border-light-primary');
+            c.classList.add('bg-light-surface', 'border', 'border-light-outline-variant');
+          });
+          card.classList.add('bg-sage-surface', 'border-2', 'border-light-primary');
+          card.classList.remove('bg-light-surface', 'border', 'border-light-outline-variant');
+          if (consentPet) consentPet.textContent = card.getAttribute('data-pet');
+        });
+      });
+
+      document.querySelectorAll('.day-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.day-pill').forEach(function (p) {
+            p.classList.remove('bg-light-primary', 'text-light-on-primary');
+            p.classList.add('bg-light-surface', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          });
+          pill.classList.add('bg-light-primary', 'text-light-on-primary');
+          pill.classList.remove('bg-light-surface', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+        });
+      });
+
+      document.querySelectorAll('.slot-pill').forEach(function (slot) {
+        slot.addEventListener('click', function () {
+          document.querySelectorAll('.slot-pill').forEach(function (s) {
+            s.classList.remove('bg-sage-surface', 'border-2', 'border-light-primary', 'text-light-primary');
+            s.classList.add('bg-light-surface', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          });
+          slot.classList.add('bg-sage-surface', 'border-2', 'border-light-primary', 'text-light-primary');
+          slot.classList.remove('bg-light-surface', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+        });
+      });
+
+      const submitBtn = document.getElementById('submit-booking-btn');
+      const banner = document.getElementById('request-sent-banner');
+      if (submitBtn && banner) {
+        submitBtn.addEventListener('click', function () {
+          banner.removeAttribute('hidden');
+          submitBtn.setAttribute('disabled', '');
+          submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+          submitBtn.querySelector('span').textContent = 'Request sent';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
